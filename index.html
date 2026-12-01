@@ -284,6 +284,13 @@ summary { list-style: none; }
 .aerocard .opt small { display: block; font-size: 10.5px; color: var(--ink2); letter-spacing: .06em; text-transform: uppercase; }
 .aerocard h3 { font-size: 1rem; }
 .aerocard p { margin: 0; font-size: 12.5px; color: var(--ink2); }
+
+.refs { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--fill); }
+.refs h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+.refs ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13.5px; }
+.refs li b { font-weight: 600; margin-right: 6px; }
+.refs li:first-child b { color: var(--brake); }
+.refs small { display: block; margin-top: 8px; color: var(--ink2); font-size: 11.5px; }
 </style>
 
 <div id="splash" role="status" aria-label="Caricamento di Linea Ideale">
@@ -461,11 +468,35 @@ tel[['Distance','Speed','nGear','Throttle','Brake']].to_csv('monza_pole.csv', in
     monza: {
       id: 'monza', name: 'Monza', country: 'Italia', length: 5793, width: 12, kerb: 0.4, alt: 142,
       cal: 0.894, calBy: { f3: 0.9304, gt3: 0.8928 }, geo: GEO_MONZA, shift: 0, cornerNames: ['Variante del Rettifilo 1','Variante del Rettifilo 2','Variante della Roggia 1','Variante della Roggia 2','Lesmo 1','Lesmo 2','Variante Ascari','Parabolica'],
+        refs: [
+          { brk: 'poco prima del cartello 150 m', brkShort: 'cartello 150 m', turn: 'piccola chiazza di erba sintetica', note: 'Evita il cordolo a salsicciotto interno.' },
+          { turn: 'cordolo piatto interno, da prendere', note: 'Non abusare del cordolo di uscita.' },
+          { brk: 'subito dopo il cartello 150 m, dove c\u2019\u00e8 il blocco arancione sul guardrail (postazione dei commissari)', brkShort: 'blocco arancione sul guardrail', apex: 'cordolo a salsicciotto arancione' },
+          { apex: 'cordolo a righe interno', note: 'Evita il salsicciotto interno.' },
+          { brk: 'postazione arancione dei commissari sul guardrail interno, circa 50 m', brkShort: 'postazione arancione', apex: 'dove finisce il guardrail interno', note: 'Lieve dislivello e dosso vicino alla corda.' },
+          { brk: 'cartello 50 m', brkShort: 'cartello 50 m', apex: 'parte dipinta del cordolo interno', note: 'Il cordolo interno pu\u00f2 far intervenire il controllo di trazione.' },
+          { brk: 'quadrato arancione dipinto sul guardrail', brkShort: 'quadrato arancione', note: 'Cordoli interni ingannevolmente piatti; salsicciotti giallo-neri.' },
+          { brk: 'cartello 100 m sul lato sinistro', brkShort: 'cartello 100 m', turn: 'cartello 50 m', apex: 'cordolo interno, da prendere presto', note: 'Dopo l\u2019erba sintetica c\u2019\u00e8 un salsicciotto giallo da evitare.' }
+        ],
       ref: { 2026: 81.786, f32026: 98.114, gt32026: 105.459 }
     },
     spa: {
       id: 'spa', name: 'Spa-Francorchamps', country: 'Belgio', length: 7004, width: 14, kerb: 0.4, alt: 400,
       cal: 0.9332, calBy: { f3: 0.9338, wec: 0.9594, gt3: 0.9513 }, geo: GEO_SPA, shift: 0, cornerNames: ['La Source','Les Combes 1','Les Combes 2','Malmedy','Bruxelles','Rivage','Pouhon','Les Fagnes 1','Les Fagnes 2','Stavelot','Bus Stop 1','Bus Stop 2'],
+        refs: [
+          { brk: 'attorno al cartello 100 m sul lato sinistro', brkShort: 'cartello 100 m', apex: 'passa sopra il cordolo interno' },
+          { brk: 'cartello 100 m di frenata', brkShort: 'cartello 100 m', turn: 'sali sul cordolo d\u2019ingresso', apex: 'prima corda sul cordolo d\u2019ingresso' },
+          { apex: 'cordolo interno, con le ruote interne sulla via di fuga della curva a sinistra' },
+          {},
+          {},
+          { brk: 'dove inizia il cordolo sul lato sinistro all\u2019ingresso', brkShort: 'inizio cordolo sinistro', turn: 'punta l\u2019auto verso il cordolo d\u2019ingresso', apex: 'abbraccia il cordolo interno' },
+          { brk: 'cordolo d\u2019ingresso: frena e sterza insieme circa a met\u00e0 del cordolo', brkShort: 'met\u00e0 cordolo d\u2019ingresso', note: 'In uscita usa il cordolo di uscita; quello esterno \u00e8 scivoloso.' },
+          { brk: 'inizio del cordolo d\u2019ingresso a sinistra', brkShort: 'inizio cordolo sinistro', turn: 'mira dietro il cordolo per la prima corda' },
+          { apex: 'cordolo interno, se l\u2019auto resta stabile' },
+          { brk: 'inizio del cordolo d\u2019ingresso a sinistra', brkShort: 'inizio cordolo sinistro', note: 'Resta sul cordolo fino quasi alla sua fine.' },
+          { brk: 'linea bianca piena che attraversa la pista sotto lo striscione degli sponsor', brkShort: 'linea bianca sotto lo striscione', apex: 'corda tardiva, evitando il salsicciotto interno' },
+          { apex: 'cordolo interno, evitando il salsicciotto' }
+        ],
       ref: { 2026: 104.361, f32026: 125.15, wec2026: 120.653, gt32025: 135.113 }
     },
     monaco: {
@@ -474,7 +505,21 @@ tel[['Distance','Speed','nGear','Throttle','Brake']].to_csv('monza_pole.csv', in
     },
     silverstone: {
       id: 'silverstone', name: 'Silverstone', country: 'Regno Unito', length: 5891, width: 14, kerb: 0.4, alt: 130,
-      cal: 1.002, calBy: { f3: 1.0115 }, geo: GEO_SILVERSTONE, shift: 0, cornerNames: ['Abbey','Village','The Loop','Brooklands','Luffield','Copse','Maggotts','Becketts','Stowe','Vale 1','Vale 2','Club'], ref: { 2026: 88.111, f32026: 105.62 }
+      cal: 1.002, calBy: { f3: 1.0115 }, geo: GEO_SILVERSTONE, shift: 0, cornerNames: ['Abbey','Village','The Loop','Brooklands','Luffield','Copse','Maggotts','Becketts','Stowe','Vale 1','Vale 2','Club'],
+        refs: [
+          { brk: 'tra i cartelli 100 m e 50 m, dove inizia la strada d\u2019accesso fuori pista', brkShort: 'strada d\u2019accesso a sinistra', turn: 'strada d\u2019accesso sulla sinistra', note: 'Cordoli arancioni a salsicciotto e linea bianca per posizionarsi.' },
+          { brk: 'cartello 100 m; frenata sfumata dal cartello 50 m', brkShort: 'cartello 100 m' },
+          { brk: 'chiazza di erba sintetica verde all\u2019interno', brkShort: 'erba sintetica verde', turn: 'stessa chiazza di erba sintetica', note: 'In ingresso si prende il cordolo interno.' },
+          { brk: 'cartello 100 m', brkShort: 'cartello 100 m', apex: 'subito dopo il secondo piccolo cordolo arancione interno' },
+          { brk: 'strada interna dove l\u2019asfalto diventa erba', brkShort: 'dove l\u2019asfalto diventa erba', apex: 'terzo e quarto blocco arancione del cordolo interno' },
+          { brk: 'chiazza di erba pi\u00f9 chiara subito dopo il cartello 100 m', brkShort: 'erba chiara dopo il 100 m', turn: 'cartello 50 m per la sterzata', apex: 'tra i due cordoli arancioni interni', note: 'Uscita sulla linea bianca piena. Cordoli a righe in avvicinamento.' },
+          { apex: 'cordolo interno della prima curva a sinistra' },
+          { brk: 'dove finisce l\u2019erba sintetica verde all\u2019interno', brkShort: 'fine erba sintetica', apex: 'sopra i due cordoli arancioni', note: 'L\u2019ultimo blocco arancione segna il punto di gas pieno.' },
+          { brk: 'cartello 100 m', brkShort: 'cartello 100 m', apex: 'cordolo interno prima del primo blocco arancione', note: 'In uscita ultimo blocco arancione e linea bianca.' },
+          { brk: 'appena prima del cartello 100 m', brkShort: 'poco prima del 100 m', apex: 'abbraccia il cordolo interno fino alla corda' },
+          { note: 'Il cordolo di uscita apre l\u2019ingresso dell\u2019ultima curva.' },
+          {}
+        ], ref: { 2026: 88.111, f32026: 105.62 }
     },
     shanghai: {
       id: 'shanghai', name: 'Shanghai', country: 'Cina', length: 5451, width: 14, kerb: 0.4, alt: 14,
@@ -1252,19 +1297,29 @@ tel[['Distance','Speed','nGear','Throttle','Brake']].to_csv('monza_pole.csv', in
     s += '<path d="' + center + '" fill="none" stroke="var(--asfalto)" stroke-width="' + (w + px(4)).toFixed(1) + '" stroke-linejoin="round"/>';
     s += '<path d="' + center2 + '" fill="none" stroke="var(--asfalto)" stroke-width="' + (w + px(4)).toFixed(1) + '" stroke-linejoin="round"/>';
     if (cmp) { let g = 'M' + P(CDX, CDY, 0); for (let i = 1; i < cmp.N; i += 2) g += 'L' + P(CDX, CDY, i); s += '<path d="' + g + 'Z" fill="none" stroke="var(--ghost)" stroke-width="' + px(2).toFixed(1) + '" stroke-dasharray="' + px(7).toFixed(1) + ' ' + px(6).toFixed(1) + '" stroke-linejoin="round"/>'; }
-    // cordoli: dove la traiettoria ideale si avvicina al bordo (rosso e bianco, colori reali)
+    // cordoli: all'interno di ogni curva, all'uscita sul lato esterno e dove la traiettoria ideale tocca il bordo (rosso e bianco)
     {
-      const half = r.half || tr.width / 2, thr = 0.6 * half, ext = Math.max(2, Math.round(18 / Math.max(0.5, r.s[1] - r.s[0])));
-      const mark = new Int8Array(r.N);
-      const near = new Uint8Array(r.N); r.corners.forEach(c => { const a = Math.max(0, c.iA - 3), b = Math.min(r.N - 1, c.iExit + 3); for (let i = a; i <= b; i++) near[i] = 1; });
-      for (let i = 0; i < r.N; i++) if (near[i] && Math.abs(r.d[i]) > thr) { const sg = r.d[i] > 0 ? 1 : -1; for (let k = -ext; k <= ext; k++) { const j = (i + k + r.N) % r.N; if (!mark[j]) mark[j] = sg; } }
+      const N = r.N, ds = Math.max(0.5, r.s[1] - r.s[0]), half = r.half || tr.width / 2, thr = 0.6 * half, ext = Math.max(2, Math.round(18 / ds));
+      const mk = { 1: new Uint8Array(N), '-1': new Uint8Array(N) }, near = new Uint8Array(N);
+      const fill = (sg, i0, i1) => { for (let i = i0; i <= i1; i++) mk[sg][((i % N) + N) % N] = 1; };
+      r.corners.forEach(c => {
+        const a = Math.max(0, c.iA - 3), b = Math.min(N - 1, c.iExit + 3); for (let i = a; i <= b; i++) near[i] = 1;
+        const inn = c.dir === 'R' ? -1 : 1, len = Math.max(1, (c.iExit - c.iA) * ds), h = Math.round(Math.max(22, Math.min(70, 0.3 * len)) / ds);
+        fill(inn, c.iApex - h, c.iApex + h);                                   // cordolo interno attorno alla corda
+        fill(-inn, c.iApex + Math.round(30 / ds), Math.max(c.iApex + Math.round(30 / ds), c.iExit) + Math.round(8 / ds)); // cordolo esterno all'uscita
+      });
+      for (let i = 0; i < N; i++) if (near[i] && Math.abs(r.d[i]) > thr) { const sg = r.d[i] > 0 ? 1 : -1; fill(sg, i - ext, i + ext); }
       const off = sg => sg * (tr.width / 2 * K + px(2.2) / view.s);
-      let i0 = 0; while (i0 < r.N && mark[i0] !== 0) i0++;
-      let kd = '', kn = 0;
-      if (i0 < r.N) for (let n = 1; n <= r.N; n++) {
-        const i = (i0 + n) % r.N, m = mark[i], pm = mark[(i + r.N - 1) % r.N];
-        if (m !== 0) { if (pm !== m) { kd += 'M'; } else kd += 'L'; kd += MX(r.cx[i] + r.nx[i] * off(m)).toFixed(1) + ' ' + MY(r.cy[i] + r.ny[i] * off(m)).toFixed(1); kn++; }
-      }
+      let kd = '';
+      [1, -1].forEach(sg => {
+        const m = mk[sg]; let i0 = 0; while (i0 < N && m[i0]) i0++;
+        const start = i0 < N ? i0 : -1;
+        if (start < 0) { for (let i = 0; i < N; i++) kd += (i ? 'L' : 'M') + MX(r.cx[i] + r.nx[i] * off(sg)).toFixed(1) + ' ' + MY(r.cy[i] + r.ny[i] * off(sg)).toFixed(1); return; }
+        for (let n = 1; n <= N; n++) {
+          const i = (start + n) % N; if (!m[i]) continue;
+          kd += (m[(i + N - 1) % N] ? 'L' : 'M') + MX(r.cx[i] + r.nx[i] * off(sg)).toFixed(1) + ' ' + MY(r.cy[i] + r.ny[i] * off(sg)).toFixed(1);
+        }
+      });
       if (kd) {
         const kw = Math.max(px(4.6), Math.min(px(7.5), tr.width * view.s * K * 0.14)).toFixed(1);
         s += '<path d="' + kd + '" fill="none" stroke="#F4F4F2" stroke-width="' + kw + '" stroke-linejoin="round"/>';
@@ -1306,6 +1361,7 @@ tel[['Distance','Speed','nGear','Throttle','Brake']].to_csv('monza_pole.csv', in
       const items = [];
       const lab = (i, txt, color, k, side) => { const q = normal(i), o = out * (side || 1) * px(34 + (k || 0)) / view.s; items.push({ i, txt, color, x: MX(DX[i] + q[0] * o), y: MY(DY[i] + q[1] * o), px: MX(DX[i]), py: MY(DY[i]), w: txt.length * px(7.6) }); };
       if (c.iBrake != null) lab(c.iBrake, 'Frena · ' + f0(c.vEntry) + ' km/h', 'var(--brake)');
+      { const rq = tr.refs && tr.refs[state.sel]; if (rq && rq.brkShort && c.iBrake != null) lab(c.iBrake, 'Rif \u00b7 ' + rq.brkShort, 'var(--ink)', 34, 1); }
       lab(c.iApex, 'Corda · ' + f0(c.vApex) + ' km/h · ' + c.gearApex + 'ª', 'var(--accent)', 0, -1);
       if (c.gasDist > 30) lab(c.iGas, 'Gas pieno · ' + f0(r.v[c.iGas]) + ' km/h', 'var(--throttle)');
       // evita sovrapposizioni: sposta le etichette in verticale
@@ -1499,12 +1555,22 @@ tel[['Distance','Speed','nGear','Throttle','Brake']].to_csv('monza_pole.csv', in
     el.innerHTML =
       '<div class="d-head"><span class="badge">' + (n + 1) + '</span><h3>' + esc(c.name) + '</h3><span class="note">' + (c.dir === 'R' ? 'Destra' : 'Sinistra') + ' · ' + sideText(c) + '</span><div class="acts"><button class="btn pri" id="d-replay" type="button">Rivedi la curva</button><button class="btn" id="d-prev" type="button">Precedente</button><button class="btn" id="d-next" type="button">Successiva</button><button class="btn" id="d-close" type="button">Chiudi</button></div></div>' +
       timeline(c) +
+      refsHtml(n) +
       '<div class="steps"><div class="step b"><b>' + (c.brakeStart == null ? 'Solo rilascio' : f0(c.brakeDist) + ' m') + '</b><span>' + (c.brakeStart == null ? 'Alza il piede, nessuna frenata vera' : 'di frenata prima della corda, da ' + f0(c.vEntry) + ' km/h. Si inizia ' + boardText(c.brakeDist) + ' (freno al ' + f0(c.brakePeak) + '%)') + '</span></div>' +
       '<div class="step m"><b>' + c.gears.map(g => g + 'ª').join(' → ') + '</b><span>marce dalla frenata alla ripartenza</span></div>' +
       '<div class="step a"><b>' + f0(c.vApex) + ' km/h</b><span>in corda, ' + c.latG.toFixed(1) + ' g laterali</span></div>' +
       '<div class="step g"><b>' + (c.gasDist < 15 ? 'Subito' : f0(c.gasDist) + ' m') + '</b><span>' + (c.gasDist < 15 ? 'gas pieno già in corda' : 'dalla corda il gas si apre in modo progressivo, pieno dopo') + ', uscita a ' + f0(c.vExit) + ' km/h</span></div></div>';
     $('#d-replay').addEventListener('click', () => replayCorner(n));
     $('#d-prev').addEventListener('click', () => stepCorner(-1)); $('#d-next').addEventListener('click', () => stepCorner(1)); $('#d-close').addEventListener('click', () => { state.sel = null; state.range = null; afterSel(); });
+  }
+  function refsHtml(n) {
+    const tr = trackObj(state.track), q = tr && tr.refs && tr.refs[n]; if (!q) return '';
+    const li = [];
+    if (q.brk) li.push('<li><b>Staccata</b> ' + esc(q.brk) + '</li>');
+    if (q.turn) li.push('<li><b>Inserimento</b> ' + esc(q.turn) + '</li>');
+    if (q.apex) li.push('<li><b>Corda</b> ' + esc(q.apex) + '</li>');
+    if (q.note) li.push('<li>' + esc(q.note) + '</li>');
+    return li.length ? '<div class="refs"><h4>Riferimenti in pista</h4><ul>' + li.join('') + '</ul><small>Da guide di guida del circuito: controlla sul posto, possono cambiare con i lavori.</small></div>' : '';
   }
   function afterSel() { renderStrip(); renderDetail(); renderCharts(); goView(true); draw(); }
   function selectCorner(n, seek) {
